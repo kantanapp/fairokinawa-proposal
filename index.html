@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fairokinawa.com 改善提案書｜2026年5月</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #254f8d;
+      --navy-dark: #1a3a6e;
+      --navy-light: #3a6ab4;
+      --teal: #00b6b4;
+      --teal-dark: #008180;
+      --teal-light: #33c5c3;
+      --accent: #f97316;
+      --accent-hover: #ea6c0e;
+      --gold: #c9a227;
+      --green: #1a8a4a;
+      --red: #c0392b;
+      --bg: #f0f8f8;
+      --white: #fff;
+      --text: #1e1e1e;
+      --text-light: #666;
+      --border: #cde8e8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: var(--teal-dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; height: 54px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .nav-logo { color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      color: rgba(255,255,255,.65); font-size: 12px; font-weight: 500;
+      padding: 6px 12px; border-radius: 4px; transition: all .2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.1); color: var(--white); }
+    .nav-date { color: rgba(255,255,255,.45); font-size: 11px; white-space: nowrap; }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 24px; max-width: 900px; margin: 0 auto; }
+
+    /* ── COVER ── */
+    .cover {
+      min-height: 100vh; max-width: 100%;
+      background: linear-gradient(140deg, var(--teal-dark) 0%, var(--teal) 55%, var(--teal-light) 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: var(--white);
+      padding: 80px 24px;
+      position: relative; overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute; top: -30%; right: -15%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(201,162,39,.14) 0%, transparent 65%);
+    }
+    .cover-inner { position: relative; max-width: 740px; }
+    .cover-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      padding: 6px 18px; border-radius: 20px;
+      font-size: 12px; letter-spacing: .1em; margin-bottom: 28px;
+    }
+    .cover-badge span { color: var(--gold); }
+    .cover h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900; line-height: 1.3; margin-bottom: 20px;
+    }
+    .cover h1 em { font-style: normal; color: var(--gold); }
+    .cover-sub {
+      font-size: 16px; color: rgba(255,255,255,.75);
+      max-width: 560px; margin: 0 auto 40px; line-height: 1.8;
+    }
+    .cover-meta {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 24px;
+      font-size: 13px; color: rgba(255,255,255,.55);
+    }
+    .cover-meta strong { color: rgba(255,255,255,.85); display: block; }
+    .scroll-hint {
+      margin-top: 60px; font-size: 12px; color: rgba(255,255,255,.4);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ── SECTION HEADER ── */
+    .sec-num {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: .15em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .sec-num::after { content: ''; display: block; width: 32px; height: 2px; background: var(--accent); }
+    h2.sec-title {
+      font-size: clamp(22px, 4vw, 32px); font-weight: 900;
+      color: var(--navy-dark); line-height: 1.35; margin-bottom: 10px;
+    }
+    h2.sec-title em { font-style: normal; color: var(--accent); }
+    .sec-lead { color: var(--text-light); font-size: 15px; margin-bottom: 40px; }
+
+    /* ── CARDS / GRID ── */
+    .card {
+      background: var(--white); border-radius: 14px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.07);
+      padding: 28px 24px; overflow: hidden;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+
+    /* ── BIG NUMBERS ── */
+    .big-num-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 24px; }
+    .big-num-card {
+      background: var(--white); border-radius: 14px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.07);
+      padding: 24px; text-align: center;
+    }
+    .big-num-card .label { font-size: 11px; color: var(--text-light); letter-spacing: .06em; margin-bottom: 8px; }
+    .big-num-card .num { font-size: clamp(32px, 5vw, 52px); font-weight: 900; line-height: 1; margin-bottom: 6px; }
+    .big-num-card .note { font-size: 12px; color: var(--text-light); }
+    .num-red { color: var(--red); }
+    .num-accent { color: var(--accent); }
+    .num-green { color: var(--green); }
+    .num-gold { color: var(--gold); }
+
+    /* ── TABLE ── */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: var(--teal); color: var(--white);
+      font-weight: 700; padding: 10px 14px; text-align: left;
+      white-space: nowrap;
+    }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #f7f9ff; }
+    .td-bad { color: var(--red); font-weight: 700; }
+    .td-good { color: var(--green); font-weight: 700; }
+    .td-warn { color: var(--accent); font-weight: 700; }
+    .badge-bad {
+      display: inline-block; background: #fce8e6; color: var(--red);
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+    }
+    .badge-good {
+      display: inline-block; background: #e6f4ea; color: var(--green);
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+    }
+
+    /* ── PROBLEMS ── */
+    .problem-block {
+      border-left: 5px solid var(--red);
+      background: #fff8f7;
+      border-radius: 0 12px 12px 0;
+      padding: 20px 22px; margin-bottom: 16px;
+    }
+    .problem-block.orange { border-color: var(--accent); background: #fff9f5; }
+    .problem-block.gold { border-color: var(--gold); background: #fffcf0; }
+    .problem-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      margin-bottom: 8px;
+    }
+    .problem-label.red { color: var(--red); }
+    .problem-label.orange { color: var(--accent); }
+    .problem-label.gold { color: var(--gold); }
+    .problem-title { font-size: 17px; font-weight: 700; color: var(--navy-dark); margin-bottom: 8px; }
+    .problem-body { font-size: 14px; color: var(--text-light); line-height: 1.75; }
+
+    /* ── STORY BOX ── */
+    .story-box {
+      background: var(--navy); color: var(--white);
+      border-radius: 14px; padding: 32px 28px;
+      position: relative; overflow: hidden;
+    }
+    .story-box::before {
+      content: '"';
+      position: absolute; top: -10px; left: 18px;
+      font-size: 120px; font-weight: 900; color: rgba(255,255,255,.06);
+      line-height: 1; font-family: serif;
+    }
+    .story-box p { font-size: 15px; line-height: 2; position: relative; }
+    .story-box strong { color: var(--gold); }
+    .story-box em { font-style: normal; color: #ff8a65; }
+
+    /* ── VISUAL BAR ── */
+    .bar-visual { margin: 24px 0; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .bar-track {
+      height: 20px; background: var(--border); border-radius: 10px; overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 10px;
+      display: flex; align-items: center; padding-left: 10px;
+      font-size: 11px; font-weight: 700; color: var(--white);
+      transition: width 1s ease;
+    }
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.accent { background: var(--accent); }
+    .bar-fill.navy { background: var(--navy); }
+    .bar-fill.gold { background: var(--gold); }
+
+    /* ── ROADMAP ── */
+    .phase-row {
+      display: grid; grid-template-columns: 100px 1fr; gap: 0; margin-bottom: 0;
+    }
+    .phase-left {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 12px 0 0 12px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .phase-label { font-size: 10px; letter-spacing: .12em; opacity: .7; }
+    .phase-num { font-size: 28px; font-weight: 900; }
+    .phase-period { font-size: 11px; margin-top: 4px; opacity: .7; }
+    .phase-right {
+      background: var(--white);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 22px;
+      box-shadow: 2px 2px 12px rgba(0,0,0,.06);
+    }
+    .phase-title { font-size: 16px; font-weight: 700; color: var(--navy-dark); margin-bottom: 10px; }
+    .phase-items { list-style: none; display: grid; gap: 6px; }
+    .phase-items li {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 13px; color: var(--text-light);
+    }
+    .phase-items li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+    .phase-items li strong { color: var(--text); }
+    .phase-items li.done { opacity: .6; }
+    .phase-items li.done::before { content: '✓'; color: var(--green); }
+    .phase-connector {
+      width: 2px; height: 20px; background: var(--border);
+      margin: 0 auto;
+    }
+
+    /* ── ROI TABLE ── */
+    .roi-row {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 16px; margin-bottom: 16px;
+    }
+    .roi-before, .roi-after {
+      background: var(--white); border-radius: 12px;
+      padding: 20px; text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    }
+    .roi-before { border-top: 4px solid var(--red); }
+    .roi-after { border-top: 4px solid var(--green); }
+    .roi-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; margin-bottom: 6px; }
+    .roi-label.red { color: var(--red); }
+    .roi-label.green { color: var(--green); }
+    .roi-num { font-size: clamp(24px, 4vw, 36px); font-weight: 900; line-height: 1.1; }
+    .roi-sub { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+    .roi-arrow { font-size: 28px; color: var(--text-light); text-align: center; }
+
+    /* ── LP PREVIEW ── */
+    .lp-card {
+      background: var(--white); border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.1); overflow: hidden;
+    }
+    .lp-card-header {
+      background: var(--teal); color: var(--white);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .lp-card-title { font-weight: 700; font-size: 15px; }
+    .lp-card-badge {
+      background: var(--accent); color: var(--white);
+      font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+      letter-spacing: .06em;
+    }
+    .lp-card-body { padding: 24px; }
+    .lp-url { font-size: 12px; color: var(--text-light); margin-bottom: 12px; }
+    .lp-kw {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+    }
+    .kw-tag {
+      background: #e0f5f5; color: var(--teal-dark);
+      font-size: 12px; font-weight: 500;
+      padding: 3px 10px; border-radius: 4px;
+    }
+    .lp-copy { font-size: 18px; font-weight: 900; color: var(--navy-dark); margin-bottom: 8px; }
+    .lp-copy em { font-style: normal; color: var(--accent); }
+    .lp-persona { font-size: 13px; color: var(--text-light); line-height: 1.7; }
+    .lp-status {
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; font-size: 13px;
+    }
+    .status-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .status-dot.done { background: var(--green); }
+    .status-dot.wip { background: var(--gold); }
+    .status-dot.pending { background: var(--border); }
+
+    /* ── NEXT STEPS ── */
+    .next-step {
+      display: flex; align-items: flex-start; gap: 16px;
+      background: var(--white); border-radius: 12px;
+      padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      margin-bottom: 12px;
+    }
+    .next-num {
+      background: var(--accent); color: var(--white);
+      font-size: 14px; font-weight: 900;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .next-body {}
+    .next-title { font-size: 16px; font-weight: 700; color: var(--navy-dark); margin-bottom: 4px; }
+    .next-text { font-size: 13px; color: var(--text-light); }
+
+    /* ── CLOSING ── */
+    .closing {
+      background: linear-gradient(140deg, var(--teal-dark), var(--teal));
+      color: var(--white); text-align: center;
+      padding: 100px 24px; max-width: 100%;
+    }
+    .closing-quote {
+      font-size: clamp(18px, 3.5vw, 28px);
+      font-weight: 700; line-height: 1.7;
+      max-width: 680px; margin: 0 auto 40px;
+    }
+    .closing-quote em { font-style: normal; color: var(--gold); }
+    .closing-meta { font-size: 13px; color: rgba(255,255,255,.5); }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      height: 1px; background: var(--border);
+      max-width: 900px; margin: 0 auto;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      nav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .big-num-row { grid-template-columns: 1fr 1fr; }
+      .big-num-row .big-num-card:last-child { grid-column: span 2; }
+      .phase-row { grid-template-columns: 70px 1fr; }
+      .roi-row { grid-template-columns: 1fr; }
+      .roi-arrow { transform: rotate(90deg); }
+      section { padding: 60px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">株式会社フェアー｜改善提案書</div>
+  <div class="nav-links">
+    <a href="#problems">現状の問題</a>
+    <a href="#data">データ</a>
+    <a href="#solution">改善提案</a>
+    <a href="#roadmap">ロードマップ</a>
+    <a href="#lp">LP一覧</a>
+    <a href="#next">次のステップ</a>
+  </div>
+  <div class="nav-date">2026年5月29日</div>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-badge"><span>●</span> fairokinawa.com 改善提案書</div>
+    <h1>広告費の<em>60%</em>が<br>12秒で帰る人に<br>使われています。</h1>
+    <p class="cover-sub">
+      現状のGoogle広告・サイト構造を分析した結果、<br>
+      同じ予算で問い合わせを<strong style="color:var(--gold)">1.5〜2倍</strong>にできることがわかりました。
+    </p>
+    <div class="cover-meta">
+      <div><strong>提案先</strong>株式会社フェアー</div>
+      <div><strong>対象期間</strong>2026年4月〜5月</div>
+      <div><strong>作成日</strong>2026年5月29日</div>
+    </div>
+    <div class="scroll-hint">▼ スクロールして確認する</div>
+  </div>
+</div>
+
+<!-- 01 EXECUTIVE SUMMARY -->
+<section id="summary">
+  <div class="fade-in">
+    <div class="sec-num">01 EXECUTIVE SUMMARY</div>
+    <h2 class="sec-title">まず、この3つの数字を<em>見てください</em></h2>
+    <p class="sec-lead">先月（2026年5月）のGoogle広告データと、Google Analyticsのデータから判明した事実です。</p>
+
+    <div class="big-num-row">
+      <div class="big-num-card">
+        <div class="label">広告から来た人のうち</div>
+        <div class="num num-red">62<small style="font-size:.45em">%</small></div>
+        <div class="note">が12秒以内に離脱</div>
+      </div>
+      <div class="big-num-card">
+        <div class="label">先月の広告費のうち</div>
+        <div class="num num-accent">¥1.5<small style="font-size:.5em">万</small></div>
+        <div class="note">が「帰る人」に使われた</div>
+      </div>
+      <div class="big-num-card">
+        <div class="label">改善後の問い合わせ予測</div>
+        <div class="num num-green">+50<small style="font-size:.45em">%</small></div>
+        <div class="note">同じ広告費のまま実現可能</div>
+      </div>
+    </div>
+
+    <div class="story-box">
+      <p>
+        「先月、広告費<strong>約¥26,000</strong>を使って<strong>592人</strong>を連れてきました。<br>
+        そのうち<em>369人（62%）は12秒以内に帰りました。</em><br><br>
+        なぜ帰るのか？<br>
+        <strong>「不動産担保 低金利」</strong>で検索した人も、<strong>「自宅担保で借金したい」</strong>と思っている人も、<br>
+        全員が同じ「創業40年の会社紹介ページ」に飛ばされているからです。<br><br>
+        自分のことが書いてないページは、<em>12秒で閉じられます。</em><br><br>
+        解決策は、検索した理由ごとに専用ページを作ることです。」
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 02 PROBLEMS -->
+<section id="problems">
+  <div class="fade-in">
+    <div class="sec-num">02 PROBLEMS</div>
+    <h2 class="sec-title">発見した<em>問題点</em></h2>
+    <p class="sec-lead">データを分析した結果、以下の問題が確認されました。優先度順に整理しています。</p>
+
+    <!-- 問題① -->
+    <div class="problem-block">
+      <div class="problem-label red">🔴 重大問題 ① 最重要</div>
+      <div class="problem-title">ニーズ別LPが存在しない</div>
+      <div class="problem-body">
+        全く異なるニーズを持つ人が、全員同じTOPページに飛ばされています。<br>
+        「自分のことが書いてない」と感じて62%が12秒で帰っています。
+      </div>
+      <div style="margin-top:16px;" class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>検索したニーズ</th><th>悩み</th><th>現状の対応</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>おまとめしたい</td><td>毎月の返済が重い</td><td class="td-bad">TOPページ（一言だけ）</td></tr>
+            <tr><td>自宅担保で借りたい</td><td>まとまった資金が急に必要</td><td class="td-bad">TOPページ</td></tr>
+            <tr><td>つなぎ融資が必要</td><td>不動産売却前に現金が必要</td><td class="td-bad">TOPページ</td></tr>
+            <tr><td>事業資金が必要</td><td>銀行に断られた</td><td class="td-bad">TOPページ</td></tr>
+            <tr><td>緊急・急ぎ</td><td>今すぐお金が必要</td><td class="td-bad">TOPページ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 問題② -->
+    <div class="problem-block orange">
+      <div class="problem-label orange">🟠 重大問題 ②</div>
+      <div class="problem-title">Google広告が非効率：CV 0件のキーワードに費用が消えている</div>
+      <div class="problem-body">CVR 0%のキーワードに合計<strong style="color:var(--accent)">¥3,925</strong>が使われています。</div>
+      <div style="margin-top:16px;" class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>キーワード</th><th>費用</th><th>CV</th><th>問題</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>沖縄 不動産 担保</td>
+              <td class="td-bad">¥1,877</td>
+              <td class="td-bad">0件</td>
+              <td><span class="badge-bad">低品質・制限付き</span></td>
+            </tr>
+            <tr>
+              <td>住宅 担保 貸付</td>
+              <td class="td-bad">¥967</td>
+              <td class="td-bad">0件</td>
+              <td>LPとの関連性が低い</td>
+            </tr>
+            <tr>
+              <td>土地 担保 借入</td>
+              <td>¥372</td>
+              <td class="td-bad">0件</td>
+              <td>LPとの関連性が低い</td>
+            </tr>
+            <tr>
+              <td>株式会社フェアー（自社名）</td>
+              <td class="td-bad">¥709</td>
+              <td class="td-bad">0件</td>
+              <td><span class="badge-bad">CPC ¥709（異常高値）</span> → <span class="badge-good">対応済み</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 問題③ -->
+    <div class="problem-block gold">
+      <div class="problem-label gold">🟡 中程度の問題 ③</div>
+      <div class="problem-title">SEO基盤がゼロ：自然検索に頼れない構造</div>
+      <div class="problem-body">
+        sitemap.xml・robots.txt が404エラーで存在せず、自然検索からの流入はわずか<strong style="color:var(--gold)">14.5%</strong>。<br>
+        広告を止めたら訪問者が70%減る、広告依存の構造になっています。
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 03 DATA -->
+<section id="data">
+  <div class="fade-in">
+    <div class="sec-num">03 DATA</div>
+    <h2 class="sec-title">数字が語る<em>現状</em></h2>
+    <p class="sec-lead">Google Analytics（5月1日〜28日）と Google広告（4月26日〜5月23日）のデータです。</p>
+
+    <div style="margin-bottom: 32px;">
+      <h3 style="font-size:16px;font-weight:700;color:var(--navy-dark);margin-bottom:16px;">チャネル別 流入品質の比較</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>チャネル</th><th>セッション</th><th>構成比</th><th>エンゲージ率</th><th>滞在時間</th><th>CVR</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google広告</strong></td>
+              <td>592</td>
+              <td class="td-warn">70.4%</td>
+              <td class="td-bad">37.66%</td>
+              <td class="td-bad">11.96秒</td>
+              <td>7.94%</td>
+            </tr>
+            <tr>
+              <td>自然検索（SEO）</td>
+              <td>122</td>
+              <td>14.5%</td>
+              <td class="td-good">61.48%</td>
+              <td class="td-good">42.98秒</td>
+              <td class="td-good">10.66%</td>
+            </tr>
+            <tr>
+              <td>ダイレクト（既存顧客）</td>
+              <td>65</td>
+              <td>7.7%</td>
+              <td>35.38%</td>
+              <td>5.68秒</td>
+              <td class="td-good" style="color:var(--green);font-size:16px;font-weight:900;">24.62%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--text-light);margin-top:8px;">
+        ※ 直接流入（既存顧客・口コミ）のCVR 24.62%は、<strong>サービス自体は良い</strong>ことを示しています。問題はサイトが初訪問者に信頼を作れていないことです。
+      </p>
+    </div>
+
+    <div style="margin-bottom: 32px;">
+      <h3 style="font-size:16px;font-weight:700;color:var(--navy-dark);margin-bottom:16px;">広告費の内訳（5月）</h3>
+      <div class="bar-visual">
+        <div class="bar-label"><span>「帰る人」への広告費（推計）</span><span style="color:var(--red);font-weight:700;">¥15,700（約60%）</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:60%">62%が離脱</div></div>
+      </div>
+      <div class="bar-visual">
+        <div class="bar-label"><span>CVR 0%のキーワード費用</span><span style="color:var(--accent);font-weight:700;">¥3,925（15%）</span></div>
+        <div class="bar-track"><div class="bar-fill accent" style="width:15%">15%</div></div>
+      </div>
+      <div class="bar-visual">
+        <div class="bar-label"><span>実際に成果に繋がった費用（推計）</span><span style="color:var(--green);font-weight:700;">¥6,300（約24%）</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:24%">24%</div></div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--navy-dark);margin-bottom:16px;">高パフォーマンスキーワード（改善の伸びしろあり）</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>キーワード</th><th>CVR</th><th>CPA</th><th>ポイント</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>不動産担保 低金利</td>
+              <td class="td-good">13.04%</td>
+              <td class="td-good">¥408</td>
+              <td>最も効率が良い・専用LPでさらに伸びる</td>
+            </tr>
+            <tr>
+              <td>自宅 担保 借入</td>
+              <td class="td-good">8.11%</td>
+              <td class="td-good">¥515</td>
+              <td>量も質も良い・LP-A制作で改善余地大</td>
+            </tr>
+            <tr>
+              <td>不動産 担保 型 ローン</td>
+              <td>8.33%</td>
+              <td>¥1,025</td>
+              <td>最大流入源（月120クリック）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 04 SOLUTION -->
+<section id="solution">
+  <div class="fade-in">
+    <div class="sec-num">04 SOLUTION</div>
+    <h2 class="sec-title">改善後の<em>期待効果</em></h2>
+    <p class="sec-lead">広告費はそのままで、LPを改善するだけで下記の効果が見込めます。</p>
+
+    <div class="roi-row">
+      <div class="roi-before">
+        <div class="roi-label red">現状（5月実績）</div>
+        <div class="roi-num" style="color:var(--red)">59<span style="font-size:.5em">件/月</span></div>
+        <div class="roi-sub">月間問い合わせ数</div>
+        <div style="margin-top:12px;font-size:12px;color:var(--text-light);">
+          広告費：¥26,000<br>CPA：¥1,248<br>エンゲージ率：37.7%
+        </div>
+      </div>
+      <div class="roi-arrow">→</div>
+      <div class="roi-after">
+        <div class="roi-label green">改善後（試算）</div>
+        <div class="roi-num" style="color:var(--green)">85〜90<span style="font-size:.5em">件/月</span></div>
+        <div class="roi-sub">月間問い合わせ数（推計）</div>
+        <div style="margin-top:12px;font-size:12px;color:var(--text-light);">
+          広告費：¥26,000（同じ）<br>CPA：¥290〜310<br>エンゲージ率：55%目標
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <p style="font-size:14px;color:var(--text-light);margin-bottom:16px;font-weight:700;">なぜ同じ広告費で問い合わせが増えるのか</p>
+      <div class="grid-2">
+        <div style="border-left:3px solid var(--red);padding-left:14px;">
+          <div style="font-size:12px;color:var(--red);font-weight:700;margin-bottom:6px;">現状</div>
+          <p style="font-size:13px;color:var(--text-light);">全員が同じTOPページへ → 「自分の悩みが書いてない」→ 離脱</p>
+        </div>
+        <div style="border-left:3px solid var(--green);padding-left:14px;">
+          <div style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:6px;">改善後</div>
+          <p style="font-size:13px;color:var(--text-light);">検索KWに対応した専用LPへ → 「自分のことが書いてある」→ 申込</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 05 ROADMAP -->
+<section id="roadmap">
+  <div class="fade-in">
+    <div class="sec-num">05 ROADMAP</div>
+    <h2 class="sec-title">3フェーズの<em>改善ロードマップ</em></h2>
+    <p class="sec-lead">「まず今すぐお金を生む改善をします。その実績を見ながら次のステップに進みましょう」</p>
+
+    <div class="phase-row" style="margin-bottom:0;">
+      <div class="phase-left" style="background:var(--accent);">
+        <div class="phase-label">PHASE</div>
+        <div class="phase-num">1</div>
+        <div class="phase-period">1〜2ヶ月</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">即効性のある改善｜「同じ費用で成果1.5〜2倍」</div>
+        <ul class="phase-items">
+          <li class="done"><strong>ブランドキャンペーン分離</strong>（完了）── 自社名CPC ¥709 → ¥100〜200台に低下</li>
+          <li><strong>LP-A制作：自宅担保専用ページ</strong>── 自宅担保KWの離脱率を改善</li>
+          <li><strong>LP-B制作：低金利訴求ページ</strong>── 現在CVR 13%の優良KWをさらに伸ばす</li>
+          <li><strong>広告グループ分割</strong>── LP制作後にKW→LP接続を最適化</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase-connector"></div>
+    <div class="phase-row" style="margin-bottom:0;">
+      <div class="phase-left" style="background:var(--teal);">
+        <div class="phase-label">PHASE</div>
+        <div class="phase-num">2</div>
+        <div class="phase-period">3〜6ヶ月</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">中期改善｜「広告単価を下げる」</div>
+        <ul class="phase-items">
+          <li><strong>LP-C制作：沖縄専用ページ</strong>── 品質スコア改善でCPC ¥171 → ¥80〜100台</li>
+          <li><strong>SEO基盤整備</strong>── sitemap.xml・robots.txt・meta description設定</li>
+          <li><strong>FAQ充実・信頼コンテンツ追加</strong>── 初訪問者のCVR向上</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase-connector"></div>
+    <div class="phase-row" style="margin-bottom:0;">
+      <div class="phase-left" style="background:var(--teal-dark);">
+        <div class="phase-label">PHASE</div>
+        <div class="phase-num">3</div>
+        <div class="phase-period">6ヶ月〜</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">長期的な広告依存脱却｜「お金をかけずに集客する」</div>
+        <ul class="phase-items">
+          <li><strong>LP-D：おまとめ専用ページ</strong>── 未獲得ニーズを取り込む</li>
+          <li><strong>LP-E：緊急・即日対応ページ</strong>── 即効性の高い新規KW追加</li>
+          <li><strong>コンテンツSEO</strong>── 自然検索 14.5% → 30%を目標に</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 06 LP -->
+<section id="lp">
+  <div class="fade-in">
+    <div class="sec-num">06 LP PLAN</div>
+    <h2 class="sec-title">制作するLP<em>5本</em>の概要</h2>
+    <p class="sec-lead">各検索意図に対応した専用ランディングページです。LP-Aはすでにデモを制作しています。</p>
+
+    <div style="display:grid;gap:16px;">
+
+      <!-- LP-A -->
+      <div class="lp-card">
+        <div class="lp-card-header">
+          <div class="lp-card-title">LP-A ：自宅担保専用ページ</div>
+          <div class="lp-card-badge">最優先・デモ制作済み</div>
+        </div>
+        <div class="lp-card-body">
+          <div class="lp-kw">
+            <span class="kw-tag">自宅担保借金</span>
+            <span class="kw-tag">家を担保に借り入れ</span>
+            <span class="kw-tag">住宅担保貸付</span>
+            <span class="kw-tag">自宅担保借入</span>
+          </div>
+          <div class="lp-copy">「自宅・マンションを担保に、<em>まとまったお金</em>を。」</div>
+          <div class="lp-persona">ペルソナ：自宅や土地を持っている40〜60代。急にまとまった資金が必要になったが、銀行では断られた or 時間がかかる。不動産の価値を活用したい。</div>
+          <div class="lp-status">
+            <div class="status-dot wip"></div>
+            <span style="font-weight:700;">デモHTML制作済み</span>
+            <span style="color:var(--text-light);font-size:13px;">→ 確認後に本番サイトへ組み込み</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LP-B -->
+      <div class="lp-card">
+        <div class="lp-card-header" style="background:var(--teal);">
+          <div class="lp-card-title">LP-B ：低金利訴求ページ</div>
+          <div class="lp-card-badge" style="background:var(--gold);color:var(--navy-dark);">Phase 1</div>
+        </div>
+        <div class="lp-card-body">
+          <div class="lp-kw">
+            <span class="kw-tag">不動産担保低金利</span>
+            <span class="kw-tag">不動産担保型ローン</span>
+            <span class="kw-tag">担保付きローン</span>
+          </div>
+          <div class="lp-copy">「不動産担保ローンで、<em>業界最低水準の低金利5%〜。</em>」</div>
+          <div class="lp-persona">ペルソナ：他社のローン金利が高くて困っている。不動産担保ローンの金利を比較している。<br>注目：現在CVR 13.04%・CPA ¥408と最も効率が良いKW群。</div>
+          <div class="lp-status">
+            <div class="status-dot pending"></div>
+            <span style="color:var(--text-light);">LP-A完成後に制作予定</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LP-C -->
+      <div class="lp-card">
+        <div class="lp-card-header" style="background:var(--teal);">
+          <div class="lp-card-title">LP-C ：沖縄専用ページ</div>
+          <div class="lp-card-badge" style="background:var(--navy);">Phase 2</div>
+        </div>
+        <div class="lp-card-body">
+          <div class="lp-kw">
+            <span class="kw-tag">沖縄 不動産担保</span>
+          </div>
+          <div class="lp-copy">「沖縄で35年。<em>那覇の不動産担保ローン専門、</em>株式会社フェアー。」</div>
+          <div class="lp-persona">現在「沖縄不動産担保」は低品質・制限付きでCV 0件・¥1,877の無駄。専用LPで品質スコアが改善し、CPC ¥171 → ¥80〜100台への低下が期待できます。</div>
+          <div class="lp-status">
+            <div class="status-dot pending"></div>
+            <span style="color:var(--text-light);">Phase 2で制作予定</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LP-D & E -->
+      <div class="grid-2">
+        <div class="lp-card">
+          <div class="lp-card-header" style="background:var(--navy);">
+            <div class="lp-card-title">LP-D ：おまとめ専用</div>
+            <div class="lp-card-badge" style="background:var(--teal-dark);">Phase 3</div>
+          </div>
+          <div class="lp-card-body">
+            <div class="lp-persona" style="margin-bottom:12px;">複数の借入をまとめたい人向け。現在このニーズのKWが広告に存在せず、毎日見込み客を逃しています。</div>
+            <div class="lp-status">
+              <div class="status-dot pending"></div>
+              <span style="color:var(--text-light);">Phase 3で制作予定</span>
+            </div>
+          </div>
+        </div>
+        <div class="lp-card">
+          <div class="lp-card-header" style="background:var(--navy);">
+            <div class="lp-card-title">LP-E ：緊急・即日対応</div>
+            <div class="lp-card-badge" style="background:var(--teal-dark);">Phase 3</div>
+          </div>
+          <div class="lp-card-body">
+            <div class="lp-persona" style="margin-bottom:12px;">今すぐお金が必要な人向け。「急ぎ融資 沖縄」「今すぐお金 沖縄」などの新規KWで新たな需要を取りに行きます。</div>
+            <div class="lp-status">
+              <div class="status-dot pending"></div>
+              <span style="color:var(--text-light);">Phase 3で制作予定</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 07 NEXT STEPS -->
+<section id="next">
+  <div class="fade-in">
+    <div class="sec-num">07 NEXT STEPS</div>
+    <h2 class="sec-title">今すぐ始める<em>3つのアクション</em></h2>
+    <p class="sec-lead">Phase 1の改善は、すでに1つ完了しています。次の2つでLP改善に着手します。</p>
+
+    <div class="next-step">
+      <div class="next-num" style="background:var(--green);">✓</div>
+      <div class="next-body">
+        <div class="next-title">ブランドキャンペーン分離（完了）</div>
+        <div class="next-text">自社名「株式会社フェアー」のCPC ¥709を¥100〜200台に下げる設定を実施済みです。除外KWリストの作成・既存キャンペーンへの適用が完了しています。</div>
+      </div>
+    </div>
+
+    <div class="next-step">
+      <div class="next-num">1</div>
+      <div class="next-body">
+        <div class="next-title">LP-A デモの確認・承認</div>
+        <div class="next-text">自宅担保専用ページのデモHTMLを制作しました。デザイン・コピーをご確認ください。承認後、本番サイト（fairokinawa.com）への組み込みを行います。</div>
+      </div>
+    </div>
+
+    <div class="next-step">
+      <div class="next-num">2</div>
+      <div class="next-body">
+        <div class="next-title">LP-B の制作着手</div>
+        <div class="next-text">LP-A承認後、現在最も効率が良い「不動産担保低金利（CVR 13%・CPA ¥408）」向けのLP-Bを制作します。このキーワードに専用LPを当てることで、さらなるCVR向上が期待できます。</div>
+      </div>
+    </div>
+
+    <div class="next-step">
+      <div class="next-num">3</div>
+      <div class="next-body">
+        <div class="next-title">広告グループの分割（LP完成後）</div>
+        <div class="next-text">LP-A・LP-B完成後、現在「1広告グループ」に混在しているキーワードを分割し、各LPに適切なキーワードを接続します。これにより品質スコアが改善し、CPC低下とCVR向上が見込めます。</div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;" class="card">
+      <p style="font-weight:700;font-size:15px;margin-bottom:16px;">月次KPI目標</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>指標</th><th>現状（5月）</th><th>Phase 1目標</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>月間問い合わせ数</td><td>59件</td><td class="td-good">85〜90件</td></tr>
+            <tr><td>CPA（1件あたり獲得コスト）</td><td>¥1,248</td><td class="td-good">¥800以下</td></tr>
+            <tr><td>広告エンゲージメント率</td><td>37.7%</td><td class="td-good">55%</td></tr>
+            <tr><td>自然検索流入比率</td><td>14.5%</td><td>20%（Phase 2目標）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<div class="closing">
+  <p class="closing-quote">
+    昨日も今日も、おまとめローンで困っている人が検索しています。<br>
+    その人たちは他社のサイトを見て、<em>他社に電話しました。</em><br><br>
+    同じ広告費のまま、問い合わせを<em>1.5倍</em>にできます。<br>
+    まず LP-A のデモをご確認ください。
+  </p>
+  <div class="closing-meta">
+    株式会社フェアー 様｜fairokinawa.com 改善提案書｜2026年5月29日
+  </div>
+</div>
+
+<script>
+  // Fade-in on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Animate bars on scroll
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const fill = e.target.querySelector('.bar-fill');
+        if (fill) {
+          const w = fill.style.width;
+          fill.style.width = '0';
+          setTimeout(() => { fill.style.width = w; }, 100);
+        }
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.bar-visual').forEach(el => barObs.observe(el));
+
+</script>
+
+</body>
+</html>
